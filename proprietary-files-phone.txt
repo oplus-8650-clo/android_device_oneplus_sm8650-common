@@ -160,8 +160,6 @@ odm/lib64/libsecurity_event_dcs_vnd.so
 
 # GNSS
 odm/etc/apdr.conf
-odm/etc/gps.conf
-odm/etc/izat.conf
 odm/etc/sap.conf
 vendor/bin/edgnss-daemon
 vendor/bin/engine-service
@@ -433,7 +431,6 @@ odm/etc/init/init.network.rc
 odm/etc/init/subsys_daemon.rc
 odm/etc/vintf/manifest/device_manifest_communication_center_aidl.xml
 odm/etc/vintf/manifest/device_manifest_subsys.xml
-odm/etc/QtiFtmPublicKey.pem
 odm/etc/oem_stx_platform_license.pfm
 odm/etc/plugin_config.xml
 odm/lib64/lib-virtual-modem-protos.so
