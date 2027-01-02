@@ -146,6 +146,12 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/etc/seccomp_policy/qsap_qapeservice.policy',
     ): blob_fixup()
         .add_line_if_missing('lseek: 1'),
+    'vendor/bin/init.kernel.post_boot-cliffs.sh': blob_fixup()
+        .regex_replace(
+            r'(?m)^(echo `ps -elf .*kswapd0.*/dev/cpuset/kswapd-like/tasks)\n'
+            r'(echo `ps -elf .*kcompactd0.*/dev/cpuset/kswapd-like/tasks)$',
+            r'if [ -f /dev/cpuset/kswapd-like/tasks ]; then\n    \1\n    \2\nfi',
+        ),
     'vendor/bin/init.kernel.post_boot-memory.sh': blob_fixup()
         .regex_replace('# echo always', 'echo always'),
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
